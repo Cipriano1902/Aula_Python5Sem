@@ -38,13 +38,40 @@ Na pasta [`notebooks/`](notebooks/) estão:
 
 - [`into.ipynb`](notebooks/into.ipynb): introdução a arquivos de notebook.
 - [`graficos_aluno.ipynb`](notebooks/graficos_aluno.ipynb): exploração de dados de alunos com Pandas e gráficos.
+- [`atividade_tratamento_dados.ipynb`](notebooks/atividade_tratamento_dados.ipynb): atividade de limpeza, preparação, codificação e visualização de dados.
+- [`dados_alunos_com_nulos.ipynb`](notebooks/dados_alunos_com_nulos.ipynb): exploração e tratamento de dados de alunos com valores ausentes.
 
 Os arquivos de dados estão em [`dados/`](dados/):
 
-- `dados_alunos.csv`: dados utilizados pelo notebook de gráficos.
-- `base_dados_graficos.csv`: conjunto de dados para atividades com gráficos.
+- [`dataset_tratamento_dados.csv`](dados/dataset_tratamento_dados.csv): base da atividade de tratamento de dados. Contém valores ausentes, linhas repetidas e cabeçalhos repetidos para análise.
+- [`dados_alunos.csv`](dados/dados_alunos.csv): dados utilizados pelo notebook de gráficos.
+- [`dados_alunos_com_nulos.csv`](dados/dados_alunos_com_nulos.csv): dados de alunos com valores ausentes.
+- [`base_dados_graficos.csv`](dados/base_dados_graficos.csv): conjunto de dados para atividades com gráficos.
 
-O notebook de gráficos usa `pandas` e `matplotlib`. As dependências Python do projeto estão listadas em [`requirement.txt`](requirement.txt); instale também o `matplotlib` para executar todos os gráficos.
+#### Atividade de tratamento e preparação de dados
+
+O notebook `atividade_tratamento_dados.ipynb` percorre estas etapas:
+
+1. Carregamento do CSV e inspeção com `shape`, `head()`, `info()` e `describe()`.
+2. Identificação de cabeçalhos repetidos. A atividade mantém a primeira coluna de cada nome e descarta as repetições.
+3. Contagem e remoção de linhas duplicadas.
+4. Análise de valores ausentes e preenchimento de notas e frequência pela mediana, e de curso e modalidade pela moda.
+5. Conversão da data de matrícula para datetime e extração de mês e ano.
+6. One-hot encoding da modalidade e label encoding do curso, com discussão das limitações do label encoding.
+7. Gráficos de distribuição das notas, matrículas por curso, frequência versus nota e evolução mensal das matrículas.
+
+Para executar essa atividade:
+
+1. Abra `notebooks/atividade_tratamento_dados.ipynb` no VS Code e selecione um kernel Python.
+2. Instale as dependências do notebook, se necessário:
+
+   ```powershell
+   python -m pip install pandas matplotlib scikit-learn ipykernel
+   ```
+
+3. Execute as células em ordem, usando **Run All**. O notebook espera encontrar o CSV em `../dados/dataset_tratamento_dados.csv`, relativo à pasta `notebooks/`.
+
+O notebook de gráficos usa `pandas` e `matplotlib`. As dependências Python do projeto estão listadas em [`requirement.txt`](requirement.txt).
 
 ### Anotações de Markdown
 
