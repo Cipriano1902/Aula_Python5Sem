@@ -11,6 +11,7 @@ id_aluno,nome,idade,cidade,curso,modalidade,nota_final,frequencia_pct,ativo,entr
 1010,Bruno Lima,26.0,São Paulo,Python,Presencial,8.6,65.2,False,True,2025-06-21,Celular,1.0,16.3,São Paulo,8.6
 1011,Larissa Gomes,39.0,Belo Horizonte,Banco de Dados,Híbrido,,79.8,True,True,2025-08-08,Tablet,4.0,,Belo Horizonte,
 1012,Mateus Ribeiro,51.0,Rio de Janeiro,Banco de Dados,Híbrido,3.3,79.8,True,True,2025-06-07,Celular,5.0,2.4,Rio de Janeiro,3.3
+1013,Paula Carvalho,39.0,Belo Horizonte,Matplotlib,Presencial,0.6,74.5,False,,,Tablet,1.0,13.9,Belo Horizonte,0.6
 1014,Isabela Santos,18.0,Recife,Banco de Dados,Presencial,3.1,50.0,True,False,2025-02-15,Celular,2.0,12.6,Recife,3.1
 1015,Bruno Lima,37.0,,Matplotlib,Presencial,3.3,90.9,True,,2026-01-08,Celular,2.0,17.5,,3.3
 1016,João Pereira,17.0,Rio de Janeiro,Power BI,,,,True,,2026-06-02,Celular,,14.7,Rio de Janeiro,
