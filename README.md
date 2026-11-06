@@ -40,6 +40,7 @@ Na pasta [`notebooks/`](notebooks/) estão:
 - [`graficos_aluno.ipynb`](notebooks/graficos_aluno.ipynb): exploração de dados de alunos com Pandas e gráficos.
 - [`atividade_tratamento_dados.ipynb`](notebooks/atividade_tratamento_dados.ipynb): atividade de limpeza, preparação, codificação e visualização de dados.
 - [`dados_alunos_com_nulos.ipynb`](notebooks/dados_alunos_com_nulos.ipynb): exploração e tratamento de dados de alunos com valores ausentes.
+- [`estatistica_cartoes.ipynb`](notebooks/estatistica_cartoes.ipynb): tratamento e classificação dos cartões do Campeonato Brasileiro, com comparação de modelos e gráficos.
 
 Os arquivos de dados estão em [`dados/`](dados/):
 
@@ -47,6 +48,19 @@ Os arquivos de dados estão em [`dados/`](dados/):
 - [`dados_alunos.csv`](dados/dados_alunos.csv): dados utilizados pelo notebook de gráficos.
 - [`dados_alunos_com_nulos.csv`](dados/dados_alunos_com_nulos.csv): dados de alunos com valores ausentes.
 - [`base_dados_graficos.csv`](dados/base_dados_graficos.csv): conjunto de dados para atividades com gráficos.
+- [`campeonato-brasileiro-cartoes.csv`](dados/Campeonato/campeonato-brasileiro-cartoes.csv): registros de cartões usados no notebook de estatística de cartões.
+
+#### Estatística de cartões e comparação de modelos
+
+O notebook `estatistica_cartoes.ipynb` carrega o CSV de cartões, trata valores ausentes e minutos com acréscimos, codifica as variáveis categóricas e divide os dados em conjuntos de treino e teste. Em seguida, treina e avalia um `RandomForestClassifier` e um `HistGradientBoostingClassifier`, usando as features rodada, clube, posição, número da camisa e minuto para classificar cartões amarelos e vermelhos.
+
+O notebook gera gráficos para comparar os modelos:
+
+- Curvas ROC com a métrica ROC-AUC.
+- Matrizes de confusão para cartões amarelos e vermelhos.
+- Importância das variáveis por permutação, medida pela redução média do ROC-AUC.
+
+Embora uma seção do notebook use o nome “LightGBM”, o modelo implementado é o `HistGradientBoostingClassifier` do scikit-learn — não a biblioteca LightGBM. Para executar, abra `notebooks/estatistica_cartoes.ipynb` no VS Code, selecione um kernel Python com `pandas`, `matplotlib` e `scikit-learn` instalados e execute as células em ordem. O caminho do CSV é relativo à pasta `notebooks/`.
 
 #### Atividade de tratamento e preparação de dados
 
