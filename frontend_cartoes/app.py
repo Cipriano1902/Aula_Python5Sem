@@ -265,6 +265,12 @@ with aba_previsao:
 with aba_analise:
     st.subheader("Validação histórica e avaliação temporal")
     st.write("O modelo novo foi treinado com 70% dos registros históricos de 2003–2025, validado nos 30% restantes e avaliado separadamente com 975 registros parciais de 2026 (rodadas 1 a 19).")
+    matriz = {
+        "Original · 70/30": [[5011, 948], [221, 105]],
+        "Histórico · 70/30": [[10795, 2331], [387, 499]],
+        "Temporal · 2026": [[671, 241], [47, 16]],
+    }
+
     metricas = pd.DataFrame([
         {"Conjunto": "Original · 70/30", "Registros": 6285, "Acurácia": 0.8140015910898966,
          "ROC-AUC": 0.6328909614471897, "Recall vermelho": 0.3220858895705521, "F1 vermelho": 0.15228426395939088},
@@ -273,14 +279,20 @@ with aba_analise:
         {"Conjunto": "Temporal · 2026", "Registros": 975, "Acurácia": 0.7046153846153846,
          "ROC-AUC": 0.5056739069896965, "Recall vermelho": 0.25396825396825395, "F1 vermelho": 0.1},
     ])
+    # Precisão da classe vermelha: VP / (VP + FP), a partir das matrizes.
+    metricas.insert(4, "Precisão vermelho", [
+        matriz[c][1][1] / (matriz[c][1][1] + matriz[c][0][1])
+        if matriz[c][1][1] + matriz[c][0][1] else 0.0
+        for c in metricas["Conjunto"]
+    ])
     st.dataframe(metricas.style.format({
-        "Acurácia": "{:.2%}", "ROC-AUC": "{:.4f}", "Recall vermelho": "{:.2%}", "F1 vermelho": "{:.3f}"
+        "Acurácia": "{:.2%}", "ROC-AUC": "{:.4f}", "Precisão vermelho": "{:.2%}", "Recall vermelho": "{:.2%}", "F1 vermelho": "{:.3f}"
     }), use_container_width=True, hide_index=True)
-    st.caption("Métricas reproduzidas das execuções dos notebooks, não recalculadas pelo frontend. Os conjuntos de validação dos dois modelos são diferentes.")
+    st.caption("Métricas reproduzidas das execuções dos notebooks; precisão calculada a partir das matrizes de confusão exibidas. Os conjuntos de validação dos dois modelos são diferentes.")
     st.markdown("#### Comparação das métricas")
     graf = metricas.melt(
         id_vars="Conjunto",
-        value_vars=["Acurácia", "ROC-AUC", "Recall vermelho"],
+        value_vars=["Acurácia", "ROC-AUC", "Precisão vermelho", "Recall vermelho"],
         var_name="Métrica",
         value_name="Valor",
     )
@@ -291,10 +303,10 @@ with aba_analise:
         .encode(
             x=alt.X("Conjunto:N", title=None, sort=list(metricas["Conjunto"]),
                     axis=alt.Axis(labelAngle=0)),
-            xOffset=alt.XOffset("Métrica:N", sort=["Acurácia", "ROC-AUC", "Recall vermelho"]),
+            xOffset=alt.XOffset("Métrica:N", sort=["Acurácia", "ROC-AUC", "Precisão vermelho", "Recall vermelho"]),
             y=alt.Y("Percentual:Q", title="Valor (%)", scale=alt.Scale(domain=[0, 100])),
             color=alt.Color("Métrica:N", title="Indicador",
-                            sort=["Acurácia", "ROC-AUC", "Recall vermelho"]),
+                            sort=["Acurácia", "ROC-AUC", "Precisão vermelho", "Recall vermelho"]),
             tooltip=[
                 alt.Tooltip("Conjunto:N", title="Experimento"),
                 alt.Tooltip("Métrica:N"),
@@ -313,11 +325,6 @@ with aba_analise:
         "A precisão para cartões vermelhos continua baixa, portanto o modelo é experimental."
     )
 
-    matriz = {
-        "Original · 70/30": [[5011, 948], [221, 105]],
-        "Histórico · 70/30": [[10795, 2331], [387, 499]],
-        "Temporal · 2026": [[671, 241], [47, 16]],
-    }
     titulo_matriz = st.selectbox("Matriz de confusão", list(matriz.keys()))
     st.dataframe(pd.DataFrame(
         matriz[titulo_matriz],
